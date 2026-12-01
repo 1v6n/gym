@@ -1563,7 +1563,7 @@ input:checked + .slider:before {
    measure stays fixed and the gutters absorb extra viewport width. */
 @media (min-width: 600px) {
   body {
-    max-width: 520px;
+    max-width: var(--ledger-mobile-width);
     margin: 0 auto;
     border-left: var(--rule-hair) solid var(--color-rule);
     border-right: var(--rule-hair) solid var(--color-rule);
@@ -1571,7 +1571,7 @@ input:checked + .slider:before {
 
   .timer-bar {
     width: 100%;
-    max-width: 496px;
+    max-width: calc(var(--ledger-mobile-width) - var(--space-lg));
     left: 50%;
     transform: translateX(-50%);
   }
@@ -1579,7 +1579,7 @@ input:checked + .slider:before {
 
 @media (min-width: 1100px) {
   body {
-    max-width: min(1080px, calc(100% - var(--space-xl)));
+    max-width: min(var(--ledger-width), calc(100% - var(--space-xl)));
   }
 
   /* The summary turns into a band: copy left, actions right. This keeps the
@@ -2233,6 +2233,19 @@ body { min-height: 100dvh; }
 .set-col-prev-btn:hover {
   background: var(--color-shade);
   color: var(--color-ink);
+}
+
+.set-col-prev-btn.is-prev-ceiling {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.prev-progression-sets {
+  display: block;
+  margin-top: var(--space-2xs);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .metric-pill.is-progress {
