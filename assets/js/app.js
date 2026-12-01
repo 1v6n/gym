@@ -923,15 +923,21 @@ function evaluateDdpSet(exercise, setIndex, weight, reps, rir) {
   const maxReps = exercise.targetReps[1];
   const unit = state.weightUnit;
 
+  if (reps >= maxReps) {
+    const minInc = (weight * 0.025).toFixed(1);
+    const maxInc = (weight * 0.05).toFixed(1);
+    const setNum = setIndex + 1;
+    const targetText = setIndex === 0
+      ? `DDP: Increase load 2.5% to 5% next week (+${minInc} to +${maxInc} ${unit}).`
+      : `DDP: Increase Set ${setNum} load 2.5% to 5% next week (+${minInc} to +${maxInc} ${unit}).`;
+    return {
+      type: 'ceiling',
+      message: `<strong>Ceiling hit on Set ${setNum}:</strong> Completed ${reps} reps (target: ${maxReps}). ${targetText}`
+    };
+  }
+
   if (setIndex === 0) {
-    if (reps >= maxReps) {
-      const minInc = (weight * 0.025).toFixed(1);
-      const maxInc = (weight * 0.05).toFixed(1);
-      return {
-        type: 'ceiling',
-        message: `<strong>Ceiling hit on Set 1:</strong> Completed ${reps} reps (target: ${maxReps}). DDP: Increase load 2.5% to 5% next week (+${minInc} to +${maxInc} ${unit}).`
-      };
-    } else if (reps < minReps) {
+    if (reps < minReps) {
       return {
         type: 'floor',
         message: `Set 1 below floor (${reps} of ${minReps} reps). Keep current weight next week until you hit the rep target.`
@@ -995,6 +1001,23 @@ function getPreviousProgressionRecommendation(exercise, matchingPrevSets) {
   const [minReps, maxReps] = exercise.targetReps;
   const unit = state.weightUnit;
 
+  const perSetItems = [];
+  matchingPrevSets.forEach((s, idx) => {
+    if (!s) return;
+    const r = parseInt(s.reps, 10) || 0;
+    const w = parseFloat(s.weight) || 0;
+    if (r <= 0) return;
+    if (r >= maxReps) {
+      const targetW = w > 0 ? `${(w * 1.025).toFixed(1)}–${(w * 1.05).toFixed(1)}` : 'add load';
+      perSetItems.push(`S${idx + 1}: ↑ ${targetW}`);
+    } else if (r < minReps && w > 0) {
+      perSetItems.push(`S${idx + 1}: ↓ ${(w * 0.925).toFixed(1)}`);
+    } else {
+      perSetItems.push(`S${idx + 1}: = ${w > 0 ? w : 'same'}`);
+    }
+  });
+  const perSetSummary = perSetItems.length > 1 ? perSetItems.join(' · ') : '';
+
   if (prevReps >= maxReps) {
     if (prevWeight > 0) {
       const nextMin = (prevWeight * 1.025).toFixed(1);
@@ -1002,13 +1025,15 @@ function getPreviousProgressionRecommendation(exercise, matchingPrevSets) {
       return {
         shouldIncrease: true,
         badge: 'Increase weight',
-        message: `↑ ${nextMin}–${nextMax} ${unit} (+2.5–5% · prev ${prevWeight}×${prevReps})`
+        message: `↑ ${nextMin}–${nextMax} ${unit} (+2.5–5% · prev ${prevWeight}×${prevReps})`,
+        perSetSummary
       };
     }
     return {
       shouldIncrease: true,
       badge: 'Increase load',
-      message: `↑ Add load (prev ${prevReps} reps)`
+      message: `↑ Add load (prev ${prevReps} reps)`,
+      perSetSummary
     };
   }
 
@@ -1017,7 +1042,8 @@ function getPreviousProgressionRecommendation(exercise, matchingPrevSets) {
   return {
     shouldIncrease: false,
     badge: 'Keep weight',
-    message: `= ${weightLabel} · aim ${nextRepTarget}–${maxReps} reps (prev ${prevWeight}×${prevReps})`
+    message: `= ${weightLabel} · aim ${nextRepTarget}–${maxReps} reps (prev ${prevWeight}×${prevReps})`,
+    perSetSummary
   };
 }
 
@@ -1120,12 +1146,14 @@ function renderSession() {
       const setNum = i + 1;
       
       let prevText = '—';
+      let prevHitCeiling = false;
       let weightPlaceholder = state.weightUnit;
       let repsPlaceholder = 'reps';
       if (matchingPrevSets && matchingPrevSets[i]) {
         const prevSet = matchingPrevSets[i];
         if (prevSet && prevSet.weight !== undefined && prevSet.weight !== null && prevSet.reps) {
           prevText = `${prevSet.weight}x${prevSet.reps}`;
+          prevHitCeiling = parseInt(prevSet.reps, 10) >= exercise.targetReps[1];
           weightPlaceholder = String(prevSet.weight);
           repsPlaceholder = String(prevSet.reps);
         }
@@ -1139,8 +1167,11 @@ function renderSession() {
       const isCompleted = !!draftData.done;
       if (isCompleted) exCompletedCount++;
 
+      const prevTitle = prevHitCeiling
+        ? `Tap to fill ${prevText} (Set ${setNum} hit ceiling — ready to increase)`
+        : `Tap to fill ${prevText}`;
       const prevCellHtml = prevText !== '—'
-        ? `<button type="button" class="set-col-prev set-col-prev-btn" data-copy-prev="${exercise.id}" data-set="${i}" title="Tap to fill ${prevText}" aria-label="Copy previous ${prevText} to set ${setNum}">${prevText}</button>`
+        ? `<button type="button" class="set-col-prev set-col-prev-btn ${prevHitCeiling ? 'is-prev-ceiling' : ''}" data-copy-prev="${exercise.id}" data-set="${i}" title="${prevTitle}" aria-label="Copy previous ${prevText} to set ${setNum}">${prevText}</button>`
         : `<div class="set-col-prev" title="Previous">${prevText}</div>`;
 
       rowsHtml += `
@@ -1227,6 +1258,7 @@ function renderSession() {
             <div class="prev-progression-copy">
               <span class="prev-progression-badge">${prevRecommendation.badge}</span>
               <span class="prev-progression-msg">${prevRecommendation.message}</span>
+              ${prevRecommendation.perSetSummary ? `<span class="prev-progression-sets">${prevRecommendation.perSetSummary}</span>` : ''}
             </div>
           </div>
           <button type="button" class="btn-fill-prev" data-fill-prev="${exercise.id}" aria-label="Fill sets from previous session for ${exerciseDisplayName}">
