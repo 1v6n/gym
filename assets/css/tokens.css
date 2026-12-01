@@ -41,6 +41,7 @@
   --color-success: light-dark(#256828, #27a644);
   --color-success-bg: light-dark(#edf7ed, #142a1b);
   --color-success-rule: light-dark(#b7dfb9, #235230);
+  --color-warn: light-dark(#b45309, #f59e0b);
 
   --container: 1440px;
   --gutter: 64px;
