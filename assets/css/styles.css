@@ -310,11 +310,11 @@
    ========================================================================== */
 
 .ddp-alert {
-  margin: 0 var(--space-md) var(--space-md) var(--space-md);
+  margin: 0 var(--space-md) var(--space-sm) var(--space-md);
   background: var(--color-accent-2-bg);
   border: var(--rule-hair) solid var(--color-accent-2-rule);
   border-radius: var(--radius-inner);
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-2xs) var(--space-sm);
   display: flex;
   align-items: center;
   gap: var(--space-xs);
@@ -1975,8 +1975,8 @@ body { min-height: 100dvh; }
 
 .app-header {
   position: relative;
-  padding-block: calc(var(--space-lg) + env(safe-area-inset-top, 0px)) var(--space-lg);
-  border-bottom: var(--rule-heavy) double var(--color-ink);
+  padding-block: calc(var(--space-sm) + env(safe-area-inset-top, 0px)) var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
   gap: var(--space-sm);
 }
 .header-left { min-width: 0; gap: var(--space-sm); }
@@ -1996,7 +1996,7 @@ body { min-height: 100dvh; }
 
 .session-tabs {
   gap: var(--space-3xs);
-  margin: var(--space-md);
+  margin: var(--space-sm) var(--space-md);
   padding: var(--space-3xs);
   background: var(--color-paper-2);
   border: var(--rule-hair) solid var(--color-rule);
@@ -2022,12 +2022,14 @@ body { min-height: 100dvh; }
   background: var(--color-paper-2);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
-  padding: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 .summary-top {
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
 }
 .summary-top h2 {
   font-family: var(--font-display);
@@ -2122,9 +2124,14 @@ body { min-height: 100dvh; }
 }
 
 .timer-bar {
+  bottom: 0;
+  left: 0;
+  right: 0;
   background: var(--color-paper-2);
-  border: var(--rule-hair) solid var(--color-rule-strong);
-  border-radius: var(--radius-card);
+  border: none;
+  border-top: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
 }
 .timer-clock {
   font-family: var(--font-mono);

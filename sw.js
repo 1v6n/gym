@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hypertrophy-ddp-v33';
+const CACHE_NAME = 'hypertrophy-ddp-v34';
 const ASSETS_TO_CACHE = [
   './',
   './manifest.json',
