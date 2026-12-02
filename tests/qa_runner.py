@@ -115,7 +115,7 @@ def run_tests():
         la_title = page.locator("#sessionTitle").inner_text()
         la_sets = page.locator("#totalSetsCount").inner_text()
         la_cards = page.locator(".exercise-card").count()
-        la_pass = (la_title == "Lower A: Quad Bias & Knee Flexion") and (la_sets == "13 sets") and (la_cards == 5)
+        la_pass = (la_title == "Lower A: Quad Bias & Knee Flexion") and (la_sets == "16 sets") and (la_cards == 6)
         record_result("Tab Navigation: Lower A", la_pass, f"Title: '{la_title}', Sets: '{la_sets}', Cards: {la_cards}")
         page.screenshot(path=f"{SCREENSHOT_DIR}/02_tab_lower_a.png")
 
@@ -135,7 +135,7 @@ def run_tests():
         lb_title = page.locator("#sessionTitle").inner_text()
         lb_sets = page.locator("#totalSetsCount").inner_text()
         lb_cards = page.locator(".exercise-card").count()
-        lb_pass = (lb_title == "Lower B: Posterior Chain & Adductor Focus") and (lb_sets == "13 sets") and (lb_cards == 5)
+        lb_pass = (lb_title == "Lower B: Posterior Chain & Adductor Focus") and (lb_sets == "16 sets") and (lb_cards == 6)
         record_result("Tab Navigation: Lower B", lb_pass, f"Title: '{lb_title}', Sets: '{lb_sets}', Cards: {lb_cards}")
         page.screenshot(path=f"{SCREENSHOT_DIR}/04_tab_lower_b.png")
 

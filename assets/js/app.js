@@ -173,7 +173,7 @@ const ROUTINE_DATA = {
     name: 'Lower A',
     dayName: 'Tuesday',
     title: 'Lower A: Quad Bias & Knee Flexion',
-    focus: 'Hack Squat, Seated Leg Curl, Bulgarian Split Squats, Calves',
+    focus: 'Hack Squat, Leg Curl, Split Squats, Calves, Traps',
     exercises: [
       {
         id: 'hack_squat',
@@ -275,6 +275,27 @@ const ROUTINE_DATA = {
         substitutions: [
           'Leg Press Calf Press (2s pause)',
           'Smith Machine Calf Raise'
+        ]
+      },
+      {
+        id: 'kelso_shrugs',
+        name: 'Chest-Supported Kelso Shrugs',
+        sets: 3,
+        targetReps: [10, 15],
+        targetRir: 0.5,
+        targetRirLabel: '0 to 1 RIR',
+        restSeconds: 90,
+        isAxialCompound: false,
+        technique: {
+          badge: '1s top squeeze',
+          badgeClass: 'badge-stretch',
+          desc: 'Hold peak scapular retraction and elevation for 1 second with arms locked straight.'
+        },
+        cues: 'Set bench to 30 to 45 degrees. Keep elbows straight, let shoulders protract fully at the bottom, then shrug up and back into a 1s squeeze. Use straps if grip limits you.',
+        substitutions: [
+          'Smith Machine Shrugs (slight lean)',
+          'Cable Shrugs (dual handles)',
+          'Dumbbell Shrugs (straps)'
         ]
       }
     ]
@@ -439,7 +460,7 @@ const ROUTINE_DATA = {
     name: 'Lower B',
     dayName: 'Friday',
     title: 'Lower B: Posterior Chain & Adductor Focus',
-    focus: 'Romanian Deadlift, High & Wide Leg Press, Adductors, Calves',
+    focus: 'RDL, Wide Leg Press, Adductors, Calves, Traps',
     exercises: [
       {
         id: 'romanian_deadlift',
@@ -539,6 +560,27 @@ const ROUTINE_DATA = {
         cues: 'Deep dorsiflexion stretch. Pause 2 full seconds at the bottom. Squeeze up under control.',
         substitutions: [
           'Standing Calf Raise (slight knee bend)'
+        ]
+      },
+      {
+        id: 'smith_cable_shrugs',
+        name: 'Smith Machine or Cable Shrugs',
+        sets: 3,
+        targetReps: [10, 15],
+        targetRir: 0.5,
+        targetRirLabel: '0 to 1 RIR',
+        restSeconds: 90,
+        isAxialCompound: false,
+        technique: {
+          badge: '1s top pause',
+          badgeClass: 'badge-stretch',
+          desc: 'Pause 1 second at peak elevation and lower slowly to a full shoulder-girdle stretch.'
+        },
+        cues: 'Use lifting straps so forearms do not fail first. Lean slightly forward (~10 degrees) and shrug straight up and slightly back toward your ears without rolling shoulders.',
+        substitutions: [
+          'Chest-Supported Kelso Shrugs',
+          'Dumbbell Shrugs (straps)',
+          'Trap Bar Shrugs'
         ]
       }
     ]
