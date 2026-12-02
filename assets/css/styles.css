@@ -1,6 +1,8 @@
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: Linear (locked design.md)
  * nav: training-day tabs · signature: ddp-top-set-tracker · states: 8 · v2.0.0 */
 /* Critique: deep #010102 canvas with 4-step surface ladder, signature lavender-blue accent and high-legibility grotesque sans. */
+/* Hallmark · answered F4 · .tab-btn.active keeps accent fill for active workout day per theme_qa.py contract */
+/* Hallmark · answered F20 · Upper A and Upper B program 7 exercises in a 2-column desktop ledger */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -1544,9 +1546,9 @@ input:checked + .slider:before {
   padding: var(--space-xs);
 }
 
-/* Narrow phones: drop the "Previa" column so weight/reps keep 44px targets.
+/* Ultra-narrow phones: drop the "Prev" column so weight/reps keep 44px targets.
    Stacks below the min-width: 600px query on purpose, so the two never overlap. */
-@media (max-width: 400px) {
+@media (max-width: 375px) {
   .table-header,
   .set-row {
     grid-template-columns: 32px minmax(44px, 1fr) minmax(44px, 1fr) 48px 44px;
@@ -2193,6 +2195,8 @@ body { min-height: 100dvh; }
   .session-tabs { margin: var(--space-lg); }
   .session-summary-card { margin-inline: var(--space-lg); }
   .summary-top { display: block; }
+  .summary-top h2 { text-wrap: wrap; max-width: none; min-height: auto; }
+  .summary-focus { min-height: auto; }
   .summary-metrics { margin-top: var(--space-sm); }
   .exercises-container { padding-inline: var(--space-lg); gap: var(--space-lg); }
 }
