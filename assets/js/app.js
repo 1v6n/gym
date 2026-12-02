@@ -1101,19 +1101,23 @@ function renderSession() {
 
   const btnToggle = document.getElementById('btnToggleWorkout');
   const lblAction = document.getElementById('lblWorkoutAction');
+  const actionIcon = document.getElementById('workoutActionIcon');
   if (btnToggle && lblAction) {
     if (state.isWorkoutActive) {
       if (!state.activeWorkoutSessionId || state.activeWorkoutSessionId === state.currentSessionId) {
         btnToggle.classList.add('active-workout');
         lblAction.textContent = 'Finish workout';
+        if (actionIcon) actionIcon.innerHTML = '<rect x="5" y="5" width="14" height="14" rx="2"></rect>';
       } else {
         btnToggle.classList.remove('active-workout');
         const activeName = ROUTINE_DATA[state.activeWorkoutSessionId]?.name || 'other workout';
         lblAction.textContent = `${activeName} in progress`;
+        if (actionIcon) actionIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
       }
     } else {
       btnToggle.classList.remove('active-workout');
       lblAction.textContent = 'Start workout';
+      if (actionIcon) actionIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
     }
   }
 
