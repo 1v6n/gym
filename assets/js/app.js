@@ -2163,7 +2163,6 @@ function setupGlobalListeners() {
         saveDraft();
         renderSession();
         renderHistoryModal();
-        showToast('Saved history cleared.');
       }
     };
   }
@@ -2779,7 +2778,6 @@ async function deleteHistoryEntry(id) {
     state.history = state.history.filter(h => h.id !== id);
     saveHistory();
     renderHistoryModal();
-    showToast('Workout deleted.');
   }
 }
 
